@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-11-24T13:03:20.851Z",
+  "base": "http://localhost:3001",
+  "bd": "bodega_valenur_cp14",
+  "producto": {
+    "id": 2,
+    "nombre": "Aplicado de Acondicionador de Bambú"
+  },
+  "usuarios": [
+    "qa.cp14.cliente@example.test (Cliente)",
+    "qa.cp14.revisor@example.test (Revisor)",
+    "qa.cp14.bodega@example.test (Bodeguero)"
+  ],
+  "varianteA": {
+    "endpoint": "PATCH /api/orders/:id/confirm",
+    "orderId": 1,
+    "crear": 201,
+    "aprobar": 200,
+    "entregar": 200,
+    "estadoFinal": "Entregada",
+    "stock": "1→0",
+    "movimientos": "0→1",
+    "resultado": "Aprobado"
+  },
+  "varianteB": {
+    "endpoint": "PATCH /api/orders/:id/delivery",
+    "orderId": 2,
+    "orderProductId": 2,
+    "crear": 201,
+    "aprobar": 200,
+    "entregar": 200,
+    "estadoFinal": "Entregada",
+    "stock": "1→0",
+    "movimientos": "1→2",
+    "resultado": "Aprobado"
+  },
+  "conclusion": "El endpoint histórico ya registra movimiento de bodega."
+}
